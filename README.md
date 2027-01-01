@@ -6,8 +6,9 @@ Swap a competitor's name into a strategic insight. If it still sounds true, it i
 
 **[Try the live tool](https://claude.ai/artifact/CVatq8dKsPbUrn5kG365Dv)** · **[Watch the walkthrough](https://www.loom.com/share/26b62163aafc40aa8e4e1aaee8d4962a)**
 
-<!-- Add a screenshot of a result here: save it as docs/screenshot.png and uncomment the line below -->
-<!-- ![Swap Test result](docs/screenshot.png) -->
+![Swap Test result for an HP insight: Partly specific, with three reasons and a next step](docs/screenshot-result.png)
+
+*A real run on the built-in HP example, with web search on. The evidence is specific, but the wording would still read true for Dell.*
 
 ---
 
@@ -20,6 +21,8 @@ AI makes this problem worse. Models trained on the same internet tend to give th
 ## What it does
 
 You enter a company, up to three competitors, the insight, and the evidence behind it. The tool then runs three steps.
+
+![The Swap Test input form filled in for HP against Dell and Lenovo](docs/screenshot-input.png)
 
 1. **Asks an AI blind.** A separate AI is given only the company, the rivals and a neutral topic label, never your insight. It writes the five findings a general assistant would give. The tool then measures how much of your insight was already in that answer.
 2. **Runs the swap.** It rewrites your insight for a competitor, highlights the phrases only your company could claim, and flags the phrases any rival could claim.
@@ -65,6 +68,7 @@ I designed the test logic, the scoring rules and the prompts, and tested every v
 ```
 index.html          The full tool in one file
 docs/method.md      The method in more detail
+docs/*.png          Screenshots from a real run
 ```
 
 ---
