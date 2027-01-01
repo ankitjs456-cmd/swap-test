@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Swap test</title>
+<meta name="claude:search" content="A tool that tests whether a strategic insight is specific to one company or generic to its category. Paste an insight and its evidence, name competitors, and Claude swaps them in, checks the rivals on the web with sourced links, and shows a verdict, a side-by-side swap with highlighted phrases and a five-step chain from data to decision. Deep teal header, white page. It also checks whether an AI would have said the same thing anyway, by writing the default AI answer blind and measuring the overlap. With web search on, a proof check finds public sources that support or push back on the insight. Also called an insight specificity checker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#e8ecee);--mute:light-dark(#5b6168,#9aa5ab);--rule:light-dark(#e2e6e8,#22323a);--teal:light-dark(#0b5d63,#4fb3ba);--deep:light-dark(#0b4a4f,#0a2a2e);--soft:light-dark(#f1f6f6,#11242a);--red:light-dark(#b3261e,#f08a7e);--redsoft:light-dark(#fbeceb,#2a1715);--amber:light-dark(#9a6200,#e6b45a);--card:light-dark(#fff,#111c20)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.serif{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.hero{background:var(--deep);color:#fff;padding:36px 0 40px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:36px;align-items:center}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:420px}}
+.hero h1{font-size:clamp(40px,6vw,58px)}
+.hero p{color:#cfe3e4;max-width:52ch;margin:12px 0 0;font-size:18px}
+.hero svg{width:100%;height:auto;display:block}
+</style>
+<header class="hero"><div class="wrap">
+<div>
+<h1>Swap test</h1>
+<p>Swap a competitor's name into your insight. If it still sounds true, it isn't really an insight.</p>
+</div>
+<svg viewBox="0 0 440 210" role="img" aria-label="An insight card labelled HP swapped for a card labelled Dell, where the insight breaks">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#7fd0d6"/></marker></defs>
+<g font-family="Inter,sans-serif">
+<rect x="10" y="30" width="170" height="150" rx="10" fill="#fff"/>
+<rect x="26" y="48" width="56" height="24" rx="12" fill="#0b5d63"/><text x="54" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">HP</text>
+<rect x="26" y="88" width="138" height="8" rx="4" fill="#cfd8da"/><rect x="26" y="104" width="120" height="8" rx="4" fill="#cfd8da"/><rect x="26" y="120" width="132" height="8" rx="4" fill="#0b5d63"/><rect x="26" y="136" width="96" height="8" rx="4" fill="#cfd8da"/>
+<text x="26" y="166" font-size="11" fill="#5b6168">still true</text>
+<rect x="260" y="30" width="170" height="150" rx="10" fill="#fff" opacity=".96"/>
+<rect x="276" y="48" width="64" height="24" rx="12" fill="#b3261e"/><text x="308" y="65" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">Dell</text>
+<rect x="276" y="88" width="138" height="8" rx="4" fill="#cfd8da"/><rect x="276" y="104" width="120" height="8" rx="4" fill="#cfd8da"/>
+<path d="M276 124h52l8-6 8 12 8-6h52" stroke="#b3261e" stroke-width="3" fill="none"/>
+<rect x="276" y="136" width="96" height="8" rx="4" fill="#cfd8da"/>
+<text x="276" y="166" font-size="11" fill="#b3261e">breaks</text>
+<path d="M188 88C210 60 230 60 252 88" stroke="#7fd0d6" stroke-width="2.5" fill="none" marker-end="url(#ah)"/>
+<path d="M252 128C230 156 210 156 188 128" stroke="#7fd0d6" stroke-width="2.5" fill="none" stroke-dasharray="5 5" marker-end="url(#ah)"/>
+<text x="220" y="112" text-anchor="middle" font-size="12" font-weight="600" fill="#7fd0d6">swap</text>
+</g>
+</svg>
+</div></header>
+
+<style>
+main{padding:32px 0 56px}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--soft);border-radius:14px;padding:22px}
+@media(min-width:901px){.panel{position:sticky;top:16px}}
+form{display:grid;gap:16px}
+label{display:grid;gap:6px;font-weight:600;font-size:14px}
+label span{font-weight:400;color:var(--mute);font-size:13px}
+input[type=text],textarea{width:100%;padding:12px 14px;border:1px solid var(--rule);border-radius:8px;background:var(--card);color:var(--ink);font-size:16px}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:480px){.two{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.go{background:var(--teal);color:#fff;border:0;border-radius:8px;padding:0 24px;min-height:50px;font-weight:600;cursor:pointer;font-size:16px}
+.go:disabled{opacity:.6;cursor:wait}
+.chip{background:var(--card);border:1px solid var(--rule);color:var(--ink);border-radius:999px;padding:0 14px;min-height:44px;cursor:pointer;font-size:14px}
+.chip:hover{border-color:var(--teal)}
+.web{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;cursor:pointer}
+.web input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--teal)}
+.pre{border-top:1px solid var(--rule);margin-top:18px;padding-top:16px}
+.pre p{margin:0 0 10px;font-size:13px;color:var(--mute)}
+.err{color:var(--red);font-size:14px}
+</style>
+<main><div class="wrap grid">
+<section class="panel">
+<form id="f">
+<div class="two">
+<label>Company <input type="text" id="co" autocomplete="off" placeholder="HP"></label>
+<label>Competitors <input type="text" id="comps" autocomplete="off" placeholder="Dell, Lenovo"></label>
+</div>
+<label>The insight <textarea id="ins" placeholder="Paste the finding as it would appear on the slide"></textarea></label>
+<label>What is it based on? <span>Interviews, data, audits. Blank means unproven.</span><textarea id="ev" placeholder="e.g. 12 IT manager interviews and a 40 prompt AI shortlist audit"></textarea></label>
+<label class="web" id="weblab" hidden><input type="checkbox" id="web" checked><span>Search the web: check rivals and find proof for and against (slower)</span></label>
+<div class="row"><button class="go" id="run" type="submit">Run swap test</button><span class="err" id="err" role="alert"></span></div>
+</form>
+<div class="pre"><p>Examples (the HP evidence is sample data written for this demo)</p><div class="row" id="pre"></div></div>
+</section>
+
+<style>
+.out{min-height:420px}
+.legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+@media(max-width:560px){.legend{grid-template-columns:minmax(0,1fr)}}
+.lg{border-radius:12px;padding:16px;background:var(--card);border:1px solid var(--rule)}
+.lg b{display:block;font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:24px;margin-bottom:4px}
+.lg p{margin:0;color:var(--mute);font-size:14px}
+.verdict{border-radius:14px;padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center}
+@media(max-width:480px){.verdict{grid-template-columns:minmax(0,1fr)}}
+.verdict h2{font-size:clamp(34px,5vw,46px)}
+.verdict p{margin:6px 0 0;font-size:17px}
+.ring{width:110px;height:110px}
+h3{font-size:14px;font-weight:600;color:var(--mute);margin:28px 0 12px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}}
+.sw{border:1px solid var(--rule);border-radius:12px;padding:16px;background:var(--card)}
+.sw .who{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.pill{font-weight:700;font-size:13px;color:#fff;border-radius:999px;padding:4px 12px}
+.badge{font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px}
+.sw p{margin:0;font-size:15px}
+mark{background:var(--soft);color:var(--teal);font-weight:600;padding:0 3px;border-radius:4px}
+mark.g{background:var(--redsoft);color:var(--red)}
+.chain{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
+.chain::before{content:"";position:absolute;left:10%;right:10%;top:17px;height:3px;background:var(--rule)}
+.link{position:relative;text-align:center;padding:0 4px}
+.dot{width:36px;height:36px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-weight:700;font-size:16px;border:3px solid var(--rule);background:var(--bg);color:var(--mute)}
+.dot.present{background:var(--teal);border-color:var(--teal);color:#fff}
+.dot.partial{border-color:var(--amber);color:var(--amber)}
+.dot.missing{border-style:dashed}
+.link b{display:block;font-size:13px;line-height:1.25}
+.link small{display:block;color:var(--mute);font-size:13px;line-height:1.35;margin-top:4px}
+@media(max-width:560px){.chain{grid-template-columns:minmax(0,1fr);gap:12px}.chain::before{left:17px;right:auto;top:10px;bottom:10px;width:3px;height:auto}.link{display:grid;grid-template-columns:36px 1fr;gap:12px;text-align:left}.dot{margin:0}}
+.pyr{border:1px solid var(--rule);border-radius:14px;overflow:hidden;background:var(--card)}
+.pyr .verdict{border-radius:0!important}
+.lbl{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:8px}
+.because{padding:18px 24px 8px}
+.bc{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding:10px 0;border-top:1px solid var(--rule)}
+.bc:first-of-type{border-top:0}
+.bc .n{width:28px;height:28px;border-radius:50%;background:var(--soft);color:var(--teal);display:grid;place-items:center;font-weight:700;font-size:14px}
+.bc p{margin:2px 0 0;font-size:15px}
+.mini{font-size:13px;font-weight:700;white-space:nowrap;padding-top:2px}
+.doit{background:var(--deep);color:#fff;padding:18px 24px}
+.doit .lbl{color:#a9d6d9}
+.doit p{margin:0;font-size:17px;font-weight:600}
+.next{border-left:4px solid var(--amber);background:var(--card);border-radius:0 12px 12px 0;padding:14px 16px;border-top:1px solid var(--rule);border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.next b{display:block;margin-bottom:4px}
+.proof{display:grid;gap:10px}
+.src{border:1px solid var(--rule);border-radius:12px;padding:12px 14px;background:var(--card);font-size:15px}
+.src a{color:var(--teal);font-size:14px;word-break:break-word}
+.chk{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:600px){.chk{grid-template-columns:minmax(0,1fr)}}
+.chk div{border-radius:12px;padding:12px 14px;font-size:14px;background:var(--soft)}
+.chk b{display:block;font-size:13px}
+details.more{border:1px solid var(--rule);border-radius:12px;padding:14px 16px;margin-top:24px;background:var(--card)}
+details.more summary{cursor:pointer;font-weight:600;min-height:28px}
+.cl{border-top:1px solid var(--rule);padding:12px 0}
+.cl:first-of-type{border-top:0}
+.cl .t{display:flex;justify-content:space-between;gap:12px}
+.cl p{margin:4px 0 0;color:var(--mute);font-size:14px}
+.loading{display:grid;gap:12px}
+.loading div{height:18px;border-radius:6px;background:linear-gradient(90deg,var(--rule),var(--soft),var(--rule));background-size:200% 100%;animation:sh 1.2s infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.ai{border:1px solid var(--rule);border-radius:14px;padding:18px 20px;background:var(--card)}
+.ai .top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:baseline}
+.ai .top b{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;font-size:26px}
+.ai .bar{height:12px;border-radius:999px;background:var(--rule);overflow:hidden;margin:12px 0 6px}
+.ai .bar i{display:block;height:100%;border-radius:999px}
+.ai .cap{font-size:14px;color:var(--mute);margin:0}
+.ai .new{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:var(--soft);font-size:15px}
+.ai .new b{display:block;font-size:13px;color:var(--teal);margin-bottom:2px}
+.ai ol{margin:10px 0 0;padding-left:20px;display:grid;gap:8px}
+.ai li{font-size:14px}
+.ai li span{font-weight:700;margin-left:6px}
+.ai li.top1{font-weight:600}
+.pfg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.pfg>div{display:grid;gap:8px;align-content:start}
+@media(max-width:600px){.pfg{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="out" id="out" aria-live="polite">
+<div class="legend">
+<div class="lg"><b style="color:var(--teal)">Specific</b><p>Breaks when you swap the name. Only this company can act on it.</p></div>
+<div class="lg"><b style="color:var(--red)">Generic</b><p>Still sounds true for a rival. Category commentary.</p></div>
+<div class="lg"><b style="color:var(--amber)">Unproven</b><p>No evidence behind it, so it can't be shown to be specific.</p></div>
+</div>
+<h3 style="margin-top:0">A strong insight runs all the way from data to a decision</h3>
+<div class="chain" id="chain0"></div>
+</section>
+</div></main>
+
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp=x=>Math.max(0,Math.min(100,Math.round(+x||0)));
+const LINKS=['Data signal','Customer moment','Benefit','Portfolio gap','Competitive play'];
+const HINT=['What was seen','Where it happens','What the buyer gains or loses','What it exposes','What to do about rivals'];
+const drawChain=(el,items)=>{el.innerHTML=LINKS.map((l,i)=>{const it=items?.[i];const st=it?(it.status||'missing'):'';const mark=st==='present'?'✓':st==='partial'?'½':st==='missing'?'?':i+1;return `<div class="link"><div class="dot ${esc(st)}">${mark}</div><div><b>${esc(l)}</b><small>${esc(it?(it.note||st):HINT[i])}</small></div></div>`}).join('')};
+drawChain($('chain0'));
+
+const presets=[
+ {name:'Generic CX claim',co:'HP',comps:'Dell, Lenovo',ins:'Business buyers want a seamless, personalised experience across every touchpoint. Brands that build trust and simplify the journey will win long-term loyalty.',ev:''},
+ {name:'AI shortlists',co:'HP',comps:'Dell, Lenovo',ins:'IT decision makers at 200 to 500 person firms now build their first laptop shortlist with an AI assistant. HP rarely appears in that first pass for its Elite range, so it loses consideration before a sales conversation starts.',ev:'Ran 40 buyer-style prompts across three AI assistants for business laptops under £1,200. HP Elite appeared in 3 first-pass shortlists, Dell Latitude in 22, Lenovo ThinkPad in 19. In 12 interviews with IT managers at 200 to 500 person firms, 9 said they start with an AI assistant.'},
+ {name:'Portfolio overlap',co:'HP',comps:'Dell, Lenovo',ins:"HP's Elite and ProBook ranges overlap at the £800 to £1,000 price point, so mid-market buyers can't tell which to choose.",ev:'Mapped the UK business price list: 14 Elite and ProBook models sit between £800 and £1,000 with near-identical specs. In 8 buyer interviews, 6 could not say which range fit their needs.'},
+ {name:'Luxury atelier',co:'Hermès',comps:'Louis Vuitton, Chanel',ins:"Hermès in the Making lets visitors try the craft themselves, but doing the craft does not raise what they will pay. Seeing the artisan's effort and letting the customer perform it are two separate levers, so the programme should be judged on something other than price.",ev:'Randomised scenario experiment with 107 participants in a fictional luxury atelier. The only difference between groups was performing a craft step or watching an artisan do it. Willingness to pay did not differ across nine specifications.'}
+];
+$('pre').innerHTML=presets.map((p,i)=>`<button class="chip" type="button" data-i="${i}">${esc(p.name)}</button>`).join('');
+$('pre').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const p=presets[b.dataset.i];
+ for(const [id,val] of [['co',p.co],['comps',p.comps],['ins',p.ins],['ev',p.ev]]){$(id).value=val;$(id).dispatchEvent(new Event('input',{bubbles:true}))}});
+
+let sample=null,ready=false,canWeb=false;
+const sp=window.claude?.use?.('sample');
+if(sp)sp.then(async s=>{sample=s;try{canWeb=!!(await s?.limits?.())?.webSearch}catch{};if(canWeb)$('weblab').hidden=false;ready=true}).catch(()=>{ready=true});else ready=true;
+
+const prompt=(co,comps,ins,ev,web,defs)=>`You are running a "swap test" on a piece of strategic insight. If a finding would still be roughly true with a competitor's name swapped in, it is category commentary, not strategic insight.
+
+Company: ${co}
+Competitors: ${comps.join(', ')}
+Insight:
+"""${ins}"""
+Evidence offered by the user (you cannot verify it; judge only whether a rival could cite the same kind of evidence):
+"""${ev||'(none given)'}"""
+${defs&&defs.length?`
+AI default findings. Another AI wrote these blind: it was given only the company, competitors and a topic label, never the insight above.
+${defs.map((d,i)=>`${i+1}. ${d}`).join('\n')}
+`:''}
+Rules:
+- Judge SPECIFICITY, never truth.
+- A product name or a precise number is not specificity on its own.
+- The decisive question is whether a rival could produce the SAME KIND of evidence pointing the same way. Evidence that measures ${co} against named rivals, or comes from ${co}'s own customers, is hard to swap. Category-level evidence swaps easily.
+- If no evidence is given, set evidence_provided to false.
+- Never invent facts or numbers.
+${web?`- Search the web to check each competitor's equivalent products, programmes or positions that you use in the swaps. For every factual statement you make about a competitor, add an entry to rival_facts with a real source URL you found. If you could not find a source for something, say so in the fact and leave url empty.`:`- Web search is off. Leave rival_facts empty, and note that competitor equivalents come from general knowledge.`}
+
+Do this:
+1. Claims: split the insight into two to four claims, role "context", "finding" or "implication", with holds_pct 0 to 100 averaged across competitors (how credibly a rival could say it) and a one-sentence why.
+2. evidence_holds_pct 0 to 100 (how easily a rival could cite the same kind of evidence) and evidence_why in one sentence.
+3. Chain: for Data signal, Customer moment, Benefit, Portfolio gap, Competitive play give status present, partial or missing and a note of at most six words.
+4. Write the result as a Pyramid Principle summary for a busy executive, in plain English with no jargon:
+   - answer: one sentence, answer first (is it specific to ${co} or not, and the single biggest reason).
+   - because: exactly three short reasons, one each for "Wording", "Evidence" and "Chain", that do not overlap and together explain the answer. Each at most 20 words. For Evidence with none given, say there is no evidence. For Chain, name the missing link.
+   - do: one action, at most 25 words, naming the evidence to gather or the link to add.
+5. Keep verdict_line equal to answer and next_step equal to do.
+6. swap: rewrite the insight for the FIRST competitor only, changing just the name and equivalents. If the insight already names that competitor as a target, use the next competitor instead. swap_with: the exact competitor name you used.
+7. anchors: exact short phrases copied from the original that tie it to ${co}. generic: exact short phrases copied from the original that any rival could claim.
+${defs&&defs.length?`8. AI default overlap. The question is: does the insight go beyond what an AI says with no research? For each AI default finding, overlap_pct 0 to 100 is how much of the user's insight's substance that finding already says or makes redundant (wording alone does not count). ai_default_pct 0 to 100 is how much of the insight's substance the defaults together already cover. If the insight is vaguer or more generic than the defaults, it adds nothing beyond them, so score it 85 or higher. ai_new is the one thing in the insight that is both specific to ${co} and absent from every default, at most 20 words, quoting or closely paraphrasing the insight itself. Never put remarks about method, sources or web search in ai_new. If the insight adds nothing specific to ${co}, leave ai_new empty.`:''}
+
+Return only JSON:
+{"pyramid":{"answer":"","because":[{"label":"Wording","text":""},{"label":"Evidence","text":""},{"label":"Chain","text":""}],"do":""},"claims":[{"claim":"","role":"","holds_pct":0,"why":""}],"evidence_provided":true,"evidence_holds_pct":0,"evidence_why":"","chain":[{"link":"Data signal","status":"","note":""}],"verdict_line":"","next_step":"","swap":"","swap_with":"","anchors":[""],"generic":[""],"rival_facts":[{"fact":"","url":"","title":""}]${defs&&defs.length?`,"ai_default_pct":0,"ai_overlap":[{"i":1,"overlap_pct":0}],"ai_new":""`:''}}`;
+
+const proofPrompt=(co,comps,ins)=>`Search the web for public evidence about this strategic insight on ${co} (competitors: ${comps.join(', ')}).
+Insight: """${ins}"""
+
+Find:
+1. supports: public sources that back the insight's core claim about ${co}.
+2. contradicts: public sources that contradict or weaken it, including evidence that a competitor already does the same thing.
+
+Rules:
+- Use only sources you actually found in this search. Never invent a source, URL, number or quote.
+- Each point at most 25 words, in your own words, plain English.
+- At most 3 points in each list.
+- status: "public" if the core claim is already well covered publicly, "contested" if credible sources contradict it, "partial" if only parts of it are public, "none" if you found nothing public on it.
+- note: one plain sentence, at most 25 words, on what this means for the insight.
+
+Return only JSON: {"status":"","note":"","supports":[{"point":"","title":"","url":""}],"contradicts":[{"point":"","title":"","url":""}]}`;
+
+const tone=p=>p>=70?'red':p>=40?'amber':'teal';
+const ring=(p,c)=>{const r=44,C=2*Math.PI*r;return `<svg class="ring" viewBox="0 0 110 110" role="img" aria-label="${p} percent swaps"><circle cx="55" cy="55" r="${r}" fill="none" stroke="var(--rule)" stroke-width="10"/><circle cx="55" cy="55" r="${r}" fill="none" stroke="var(--${c})" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(p/100*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 55 55)"/><text x="55" y="58" text-anchor="middle" font-family="Libre Caslon Text,Georgia,serif" font-size="24" fill="var(--ink)">${p}%</text><text x="55" y="76" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="var(--mute)">swaps</text></svg>`};
+const highlight=(text,anc,gen)=>{let h=esc(text);const ph=[...(anc||[]).map(a=>[a,'']),...(gen||[]).map(g=>[g,'g'])].filter(([a])=>a&&a.length>2).sort((a,b)=>b[0].length-a[0].length);
+ for(const [a,c] of ph){const e=esc(a);const i=h.indexOf(e);if(i>-1&&!/<[^>]*$/.test(h.slice(0,i)))h=h.slice(0,i)+`<mark${c?' class="g"':''}>`+e+'</mark>'+h.slice(i+e.length)}return h};
+const okUrl=u=>/^https:\/\//i.test(u||'');
+
+function render(co,comps,ins,ev,r,web,ai,pf){
+ const cl=(r.claims||[]).filter(c=>c&&c.claim).map(c=>({...c,p:clamp(c.holds_pct)}));
+ const word=cl.length?Math.round(cl.reduce((a,c)=>a+c.p,0)/cl.length):0;
+ const has=!!ev&&r.evidence_provided!==false;const evs=has?clamp(r.evidence_holds_pct):null;
+ const score=has?Math.round(word*.3+evs*.7):word;
+ const ch=LINKS.map(l=>(r.chain||[]).find(x=>(x.link||'').toLowerCase()===l.toLowerCase())||{status:'missing'});
+ let v;
+ if(!has)v=['Unproven','amber'];else if(score>=70)v=['Generic','red'];else if(score>=40)v=['Partly specific','amber'];else v=['Specific','teal'];
+ const bg={teal:'var(--soft)',red:'var(--redsoft)',amber:'light-dark(#fdf4e3,#2a2010)'}[v[1]];
+ const facts=(r.rival_facts||[]).filter(f=>f&&f.fact);
+ const sourced=facts.filter(f=>okUrl(f.url));
+ let pfHtml='';
+ if(pf&&(pf.status||(pf.supports||[]).length||(pf.contradicts||[]).length)){
+  const ST={public:['Already public','amber','The core claim is already out there. Credible, but rivals can find it too.'],contested:['Contested','red','Credible public sources push back on this claim.'],partial:['Partly public','amber','Some of this is public. The rest has to come from your own research.'],none:['Not public yet','teal','Nothing public backs or contradicts it. If your evidence is real, this insight is yours alone.']};
+  const st=ST[String(pf.status||'').toLowerCase().trim()]||['Checked','amber',''];
+  const item=(x,c)=>`<div class="src" style="border-left:4px solid var(--${c})">${esc(x.point||'')}${okUrl(x.url)?`<br><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title||x.url)}</a>`:'<br><span style="color:var(--amber);font-size:14px">No source link</span>'}</div>`;
+  const sup=(pf.supports||[]).filter(x=>x&&x.point).slice(0,3),con=(pf.contradicts||[]).filter(x=>x&&x.point).slice(0,3);
+  pfHtml=`<h3>Proof check: what the web says</h3>
+  <div class="ai"><div class="top"><b style="color:var(--${st[1]})">${esc(st[0])}</b><span style="font-size:13px;color:var(--mute)">${sup.length} for, ${con.length} against</span></div>
+  <p class="cap" style="margin-top:6px">${esc(pf.note||st[2])}</p>
+  <div class="pfg"><div><span class="lbl">Supports it</span>${sup.length?sup.map(x=>item(x,'teal')).join(''):'<p class="cap">Nothing public found.</p>'}</div>
+  <div><span class="lbl">Pushes back</span>${con.length?con.map(x=>item(x,'red')).join(''):'<p class="cap">Nothing public found.</p>'}</div></div></div>`;
+ }
+ const swL=String(r.swap||'').toLowerCase(),inL=ins.toLowerCase();
+ const rival=comps.find(c=>swL.includes(c.toLowerCase())&&!inL.includes(c.toLowerCase()))||(r.swap_with&&comps.find(c=>c.toLowerCase()===String(r.swap_with).trim().toLowerCase()))||comps[0];
+ const P=r.pyramid||{};
+ const links=ch.reduce((a,x)=>a+(x.status==='present'?1:x.status==='partial'?.5:0),0);
+ const stat={Wording:[word+'% swaps',tone(word)],Evidence:has?[evs+'% swaps',tone(evs)]:['none','amber'],Chain:[links+' of 5 links',links>=4?'teal':links>=2.5?'amber':'red']};
+ const bec=['Wording','Evidence','Chain'].map(l=>{const b=(P.because||[]).find(x=>(x.label||'').toLowerCase()===l.toLowerCase())||{label:l,text:''};return {...b,label:l,s:stat[l][0],c:stat[l][1]}});
+ const doIt=P.do||r.next_step||'';
+ let aiHtml='';
+ if(ai&&ai.defs&&ai.defs.length&&r.ai_default_pct!=null){
+  const ap=clamp(r.ai_default_pct);
+  const at=ap>=60?['Mostly what AI says anyway','red']:ap>=30?['Partly what AI says anyway','amber']:['Beyond the AI default','teal'];
+  const ov=ai.defs.map((d,i)=>{const o=(r.ai_overlap||[]).find(x=>+x.i===i+1);return {d,p:o?clamp(o.overlap_pct):null}});
+  const mx=Math.max(...ov.map(o=>o.p??-1));
+  aiHtml=`<h3>Would AI say it anyway?</h3>
+  <div class="ai"><div class="top"><b style="color:var(--${at[1]})">${esc(at[0])}</b><span style="font-weight:700;color:var(--${at[1]})">${ap}% overlap</span></div>
+  <div class="bar"><i style="width:${ap}%;background:var(--${at[1]})"></i></div>
+  <p class="cap">We asked an AI about ${esc(co)} vs ${esc(comps.join(', '))} on <i>${esc(ai.topic)}</i>, without showing it your insight. ${ap}% of your insight's substance was already in its answer.</p>
+  <div class="new"><b>What only you added</b>${r.ai_new?esc(r.ai_new):'Nothing the AI had not already said.'}</div>
+  <details style="margin-top:12px"><summary style="cursor:pointer;font-weight:600;font-size:14px">The AI's default answer</summary><ol>${ov.map(o=>`<li class="${o.p!=null&&o.p===mx&&mx>0?'top1':''}">${esc(o.d)}${o.p!=null?`<span style="color:var(--${tone(o.p)})">${o.p}%</span>`:''}</li>`).join('')}</ol></details></div>`;
+ }
+ $('out').innerHTML=`
+ <div class="pyr">
+  <div class="verdict" style="background:${bg};border-radius:14px 14px 0 0">${ring(score,v[1])}<div><h2 style="color:var(--${v[1]})">${esc(v[0])}</h2><p>${esc(P.answer||r.verdict_line||'')}</p></div></div>
+  <div class="because"><span class="lbl">Because</span>${bec.map((b,i)=>`<div class="bc"><span class="n">${i+1}</span><div><b>${esc(b.label||'')}</b><p>${esc(b.text||'')}</p></div><span class="mini" style="color:var(--${b.c})">${esc(b.s)}</span></div>`).join('')}</div>
+  ${doIt?`<div class="doit"><span class="lbl">Do this</span><p>${esc(doIt)}</p></div>`:''}
+ </div>
+ ${aiHtml}
+ ${pfHtml}
+ <h3>The swap: ${esc(co)} vs ${esc(rival)}</h3>
+ <div class="pair">
+  <div class="sw"><div class="who"><span class="pill" style="background:var(--teal)">${esc(co)}</span><span class="badge" style="background:var(--soft);color:var(--teal)">original</span></div><p>${highlight(ins,r.anchors,r.generic)}</p></div>
+  <div class="sw"><div class="who"><span class="pill" style="background:var(--red)">${esc(rival)}</span><span class="badge" style="background:var(--${tone(score)==='teal'?'soft':'redsoft'});color:var(--${tone(score)})">${score>=70?'still sounds true':score>=40?'partly holds':'breaks'}</span></div><p>${esc(r.swap||'')}</p></div>
+ </div>
+ <p style="font-size:13px;color:var(--mute);margin:8px 0 0"><mark>teal</mark> only ${esc(co)} could say this &nbsp; <mark class="g">red</mark> any rival could say this</p>
+ <h3>From data to decision</h3><div class="chain" id="chain1"></div>
+ <h3>Proof: what was checked</h3>
+ <div class="chk">
+  <div><b>Your evidence</b>${has?'Taken as you wrote it. Not verified.':'None given.'}</div>
+  <div><b>Competitors</b>${web?(sourced.length?`Checked on the web, ${sourced.length} source${sourced.length>1?'s':''}.`:'Searched, no sources found.'):'From general knowledge. Web check off.'}</div>
+  <div><b>The verdict</b>Claude's judgement. Can move between runs.</div>
+  ${ai&&ai.defs&&ai.defs.length?`<div><b>AI default</b>Written blind. That AI saw only the company, rivals and topic, never your insight.</div>`:''}
+  ${pf?`<div><b>Proof check</b>Searched the web for evidence for and against your insight. Only sources found in that search are shown.</div>`:''}
+ </div>
+ ${facts.length?`<div class="proof" style="margin-top:12px">${facts.map(f=>`<div class="src">${esc(f.fact)}${okUrl(f.url)?`<br><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.title||f.url)}</a>`:'<br><span style="color:var(--amber);font-size:14px">No source found</span>'}</div>`).join('')}</div>`:''}
+ <details class="more"><summary>See the reasoning</summary>
+  <div style="margin-top:10px">${cl.map(c=>`<div class="cl"><div class="t"><b>${esc(c.claim)}</b><span style="color:var(--${tone(c.p)});font-weight:700">${c.p}%</span></div><p>${esc(c.role||'')} · ${esc(c.why)}</p></div>`).join('')}
+  ${has?`<div class="cl"><div class="t"><b>Evidence</b><span style="color:var(--${tone(evs)});font-weight:700">${evs}%</span></div><p>${esc(r.evidence_why)}</p></div>`:''}
+  <p style="color:var(--mute);font-size:13px">Score = wording 30% + evidence 70%. Without evidence, wording only.</p></div>
+ </details>`;
+ drawChain($('chain1'),ch);
+}
+
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();$('err').textContent='';
+ const co=$('co').value.trim(),comps=$('comps').value.split(',').map(s=>s.trim()).filter(Boolean).slice(0,3),ins=$('ins').value.trim(),ev=$('ev').value.trim();
+ if(!co||!comps.length||ins.length<20){$('err').textContent='Add a company, a competitor and an insight.';return}
+ if(!ready){$('err').textContent='Still connecting to Claude, try again in a moment.';return}
+ if(!sample){$('err').textContent='Claude is not available in this view.';return}
+ const web=canWeb&&$('web').checked;
+ $('run').disabled=true;$('run').textContent='Swapping…';
+ $('out').innerHTML='<p style="color:var(--mute)" id="stage">Starting…</p><div class="loading"><div></div><div style="width:80%"></div><div style="width:60%"></div></div>';
+ const stage=t=>{const s=$('stage');if(s)s.textContent=t};
+ let ai=null;
+ try{
+  stage('Step 1 of 3: labelling the topic…');
+  const tp=await sample.json(`Give a neutral topic label for the strategic insight below: 3 to 6 words, naming the area only, with no conclusion, no numbers and no company names. Return JSON {"topic":""}.\n\nInsight: """${ins}"""`,{modelTier:'quick'});
+  const topic=String(tp?.topic||'').slice(0,80).trim();
+  if(topic){
+   stage('Step 2 of 3: asking an AI blind, without your insight…');
+   const dr=await sample.json(`A strategy consultant asks a general-purpose AI assistant: "What are the key strategic insights about ${co} versus ${comps.join(', ')} on ${topic}?" Answer the way a capable assistant would, from general knowledge only, with no proprietary data. Give exactly 5 findings, one sentence each. Return JSON {"findings":["","","","",""]}.`,{modelTier:'default'});
+   const defs=(dr?.findings||[]).map(s=>String(s).trim()).filter(Boolean).slice(0,5);
+   if(defs.length)ai={topic,defs};
+  }
+ }catch(x){console.warn('ai default step',x)}
+ stage(web?'Step 3 of 3: swapping, checking rivals and searching for proof…':'Step 3 of 3: swapping in '+comps.join(', ')+'…');
+ const p=prompt(co,comps,ins,ev,web,ai?.defs);
+ const opts=web?{modelTier:'default',webSearch:true}:{modelTier:'default'};
+ const pfP=web?sample.json(proofPrompt(co,comps,ins),{modelTier:'default',webSearch:true}).catch(x=>{console.warn('proof check',x);return null}):Promise.resolve(null);
+ const ask=async()=>{
+  try{return await sample.json(p,opts)}
+  catch(x){
+   if(x?.code==='rate_limited'||x?.code==='not_granted')throw x;
+   const res=await sample(p+'\n\nReply with the JSON object only, no other text.',opts);
+   const s=res?.text||x?.text||'';const a=s.indexOf('{'),b=s.lastIndexOf('}');
+   if(a<0||b<=a)throw x;
+   return JSON.parse(s.slice(a,b+1));
+  }
+ };
+ try{
+  let r;
+  try{r=await ask()}catch(x){if(x?.code==='rate_limited'||x?.code==='not_granted')throw x;r=await ask()}
+  if(!r||!Array.isArray(r.claims)||!r.claims.length)throw {message:'Claude returned an empty result.'};
+  const pf=await pfP;
+  render(co,comps,ins,ev,r,web,ai,pf);
+ }catch(x){
+  const m=x?.code==='rate_limited'?'Too many runs just now. Wait a minute and try again.':x?.code==='not_granted'?'Permission to ask Claude was not given.':'Something went wrong. Try again.';
+  $('out').innerHTML='<p class="err">'+esc(m)+'</p>'+(x?.message||x?.code?'<p style="color:var(--mute);font-size:13px">Detail: '+esc([x.code,x.message].filter(Boolean).join(': '))+'</p>':'');
+  console.error('swap test',x);
+ }finally{$('run').disabled=false;$('run').textContent='Run swap test'}
+});
+}
+</script>
+</body>
+</html>
